@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  container-monitor:
+    build: .
+    container_name: container-monitor
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount Docker socket to access host's Docker daemon
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Persist logs locally
+      - ./logs:/app/logs
+    environment:
+      - TZ=America/New_York
+    restart: unless-stopped
+    network_mode: host
+    # Privileged to access Docker socket
+    privileged: true
